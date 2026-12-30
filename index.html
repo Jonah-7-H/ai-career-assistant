@@ -1060,13 +1060,14 @@ function sceneCard20(id,headline,sub,i=0){
  const d=domainBy(id),t=T[id];
  return '<button class="sceneCard20 sceneCard21 sc-card-'+i%4+'" style="'+styleD(d)+'" data-tool-id="'+e(id)+'" onclick="openTool('+q(id)+')"><div class="scene21heading"><strong>'+e(headline||t.n)+'</strong>'+(!t.free?crown20():'')+'</div><small class="scene21desc">'+e(sub||t.desc)+'</small><div class="scene21footer"><span class="scene21go">'+I('arrow',20)+'</span><span class="scene21art">'+toolArt244(id)+'</span></div></button>'
 }
-/* Featured scenario leads each section. Keep the remaining free and paid tools in the natural
-   category order, with their existing labels. No isolated free row and no featured duplicate. */
+/* All tools: free first, then paid, preserving the relative order in each group. */
 function workGroup20(i){
  const d=D[i],ids=idsForDomain(i),f=DOMFEATURE[i],feature=f[0],valid=ids.includes(feature),rest=ids.filter(id=>!valid||id!==feature);
  const featureCard=valid?'<div class="workgroup20scene" style="'+styleD(i)+'" data-tool-id="'+e(feature)+'"><button onclick="openTool('+q(feature)+')"><div><span class="goldlabel20">'+e(t20Level(T[feature]))+'</span><h3>'+e(f[1])+'</h3><p>'+e(T[feature].n)+' '+I('arrow',16)+'</p></div>'+toolArt244(feature)+'</button></div>':'';
- const grid=rest.length?'<div class="tool20grid tool21grid">'+rest.map(tool20card).join('')+'</div>':'';
- return '<section class="workgroup20 workgroup21 workgroup22 workgroup244">'+section(d.n,'<button onclick="go(\'domain\','+i+')">进入专区 '+I('chev',15)+'</button>')+featureCard+grid+'</section>'
+ const free=rest.filter(id=>T[id].free),paid=rest.filter(id=>!T[id].free);
+ const grid=items=>items.length?'<div class="tool20grid tool21grid">'+items.map(tool20card).join('')+'</div>':'';
+ const cards=valid&&!T[feature].free?grid(free)+featureCard+grid(paid):featureCard+grid([...free,...paid]);
+ return '<section class="workgroup20 workgroup21 workgroup22 workgroup244">'+section(d.n,'<button onclick="go(\'domain\','+i+')">进入专区 '+I('chev',15)+'</button>')+cards+'</section>'
 }
 /* Individual domain pages use one shared seen set across actual groups; free stays at the top. */
 renderDomain=function(){
