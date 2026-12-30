@@ -1556,14 +1556,15 @@ finishOnboard=function(skip=false){
  }
  delete S.introDraft26;draft26=fresh26();launch26=false;preview26=false;finish26base();
 };
-/* Existing homepage shortcuts remain, with personalized recommendations first, no free-first sorting. */
+/* Existing homepage shortcuts remain, with free tools first; preserve recommendation order within each tier. */
 const home26base=renderHome;
 renderHome=function(){
- const h=home26base(),p=S.introProfile26;if(!p||!Array.isArray(p.tools)||!p.tools.length)return h;
- const chosen=p.tools.filter(id=>T[id]);let byId=new Map(home20Shorts.map(s=>[s[0],s]));
+ const h=home26base(),p=S.introProfile26;
+ const chosen=Array.isArray(p?.tools)?p.tools.filter(id=>T[id]):[];let byId=new Map(home20Shorts.map(s=>[s[0],s]));
  let entries=[...new Set([...chosen,...home20Shorts.map(s=>s[0])])];
  // Preserve every shortcut and avoid a stranded final card.
- if(entries.length%2){let id=roleTools[p.direction]?.find(x=>T[x]&&!entries.includes(x))||Object.keys(T).find(x=>!entries.includes(x)&&!T[x].enterprise);if(id)entries.push(id)}
+ if(entries.length%2){let id=roleTools[p?.direction]?.find(x=>T[x]&&!entries.includes(x))||Object.keys(T).find(x=>!entries.includes(x)&&!T[x].enterprise);if(id)entries.push(id)}
+ entries.sort((a,b)=>Number(!T[a].free)-Number(!T[b].free));
  let cards=entries.map((id,i)=>{let x=byId.get(id)||[id,T[id].n,T[id].desc];return sceneCard20(...x,i)}).join('');
  // Existing markup contains no nested grid with this class. Replace before the following section.
  return h.replace(/(<div class="scene20grid">)[\s\S]*?(<div class="section"><h2>我的成长<\/h2>)/,(_,a,b)=>a+cards+'</div>'+b);
