@@ -1066,7 +1066,7 @@ function workGroup20(i){
  const featureCard=valid?'<div class="workgroup20scene" style="'+styleD(i)+'" data-tool-id="'+e(feature)+'"><button onclick="openTool('+q(feature)+')"><div><span class="goldlabel20">'+e(t20Level(T[feature]))+'</span><h3>'+e(f[1])+'</h3><p>'+e(T[feature].n)+' '+I('arrow',16)+'</p></div>'+toolArt244(feature)+'</button></div>':'';
  const free=rest.filter(id=>T[id].free),paid=rest.filter(id=>!T[id].free);
  const grid=items=>items.length?'<div class="tool20grid tool21grid">'+items.map(tool20card).join('')+'</div>':'';
- const cards=valid&&!T[feature].free?grid(free)+featureCard+grid(paid):featureCard+grid([...free,...paid]);
+ const cards=(i===0||i===2)?featureCard+grid(free)+grid(paid):valid&&!T[feature].free?grid(free)+featureCard+grid(paid):featureCard+grid([...free,...paid]);
  return '<section class="workgroup20 workgroup21 workgroup22 workgroup244">'+section(d.n,'<button onclick="go(\'domain\','+i+')">进入专区 '+I('chev',15)+'</button>')+cards+'</section>'
 }
 /* Individual domain pages use one shared seen set across actual groups; free stays at the top. */
